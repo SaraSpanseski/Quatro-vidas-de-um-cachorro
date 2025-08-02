@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página interativa sobre o livro Quatro Vidas de um Cachorro – informações, personagens, filme e espaço para avaliações." />
+  <title>Quatro Vidas de um Cachorro</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/616/616408.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Estilos adicionais -->
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .dark-mode {
+      background-color: #121212;
+      color: #f0f0f0;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 1em auto;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    header button {
+      float: right;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Pular para conteúdo principal</a>
+
+  <header class="hero">
+    <div>
+      <h1>🐶 Quatro Vidas de um Cachorro</h1>
+      <p>Uma história comovente sobre amor, amizade e recomeços.</p>
+      <button class="btn" onclick="toggleDarkMode()">🌙 Modo Escuro</button>
+      <button class="btn" onclick="playBark()">🔊 Testar Latido</button>
+      <a href="#more" class="btn">Quer conhecer mais sobre o livro? <strong>Saiba mais</strong></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SOBRE -->
+    <section id="more">
+      <h2>Sobre o Livro</h2>
+      <p>“Quatro Vidas de um Cachorro” (A Dog’s Purpose) acompanha as múltiplas reencarnações de um cão determinado a descobrir o propósito de sua existência ao lado dos humanos que ama...</p>
+    </section>
+
+    <!-- PERSONAGENS -->
+    <section id="characters">
+      <h2>Personagens Principais</h2>
+      <div class="character-list">
+        <article class="card">
+          <img src="https://pt.quizur.com/_image?href=https%3A%2F%2Fimg.quizur.com%2Ff%2Fimg605b95b47edda6.07110520.jpg%3FlastEdited%3D1616614841&w=400&h=400&f=webp" alt="Bailey / Buddy" loading="lazy">
+          <h3>Bailey / Buddy</h3>
+          <p>O protagonista canino, que renasce várias vezes buscando seu propósito e o amor de seu dono original.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://super.abril.com.br/wp-content/uploads/2018/07/quatrovidascachorro01.jpg?quality=70&w=720&crop=1" alt="Ethan Montgomery" loading="lazy">
+          <h3>Ethan Montgomery</h3>
+          <p>O primeiro e mais querido dono de Bailey, com quem ele cria um laço inquebrável desde a infância.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Hannah" loading="lazy">
+          <h3>Hannah</h3>
+          <p>Amiga de Ethan e amor da juventude; reaparece em diferentes fases da vida dele.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=400&q=80" alt="Ellie" loading="lazy">
+          <h3>Ellie</h3>
+          <p>Uma das encarnações de Bailey, desta vez como cadela policial altamente treinada.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FILME -->
+    <section id="movie">
+      <h2>Adaptação para o Cinema</h2>
+      <figure>
+        <img class="movie-poster" src="https://br.web.img2.acsta.net/r_1280_720/img/3e/b7/3eb72bd2393e34a37ad395a741a9d3df.jpg" alt="Pôster do filme A Dog's Purpose" loading="lazy">
+        <figcaption>Filme de 2017 dirigido por Lasse Hallström.</figcaption>
+      </figure>
+      <p>
+        O livro ganhou as telas em <strong>2017</strong> com o filme <em>A Dog’s Purpose</em>. A adaptação foca nas mesmas quatro vidas do cão e reforça a mensagem de amor e lealdade.
+      </p>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section id="reviews">
+      <h2>Avaliações & Comentários</h2>
+
+      <div id="reviewList" aria-live="polite"></div>
+
+      <form id="reviewForm" aria-label="Formulário de Avaliação">
+        <fieldset class="stars" aria-label="Sua avaliação de 1 a 5 estrelas">
+          <legend class="sr-only">Avaliação</legend>
+
+          <input type="radio" name="rating" value="5" id="star5">
+          <label for="star5" aria-label="5 estrelas">★</label>
+          <input type="radio" name="rating" value="4" id="star4">
+          <label for="star4" aria-label="4 estrelas">★</label>
+          <input type="radio" name="rating" value="3" id="star3">
+          <label for="star3" aria-label="3 estrelas">★</label>
+          <input type="radio" name="rating" value="2" id="star2">
+          <label for="star2" aria-label="2 estrelas">★</label>
+          <input type="radio" name="rating" value="1" id="star1">
+          <label for="star1" aria-label="1 estrela">★</label>
+        </fieldset>
+
+        <label for="comment" class="sr-only">Comentário</label>
+        <textarea id="comment" placeholder="Escreva seu comentário..." required></textarea>
+
+        <button type="submit" class="btn">Enviar Avaliação</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 • Página fictícia criada para fins educacionais.</p>
+  </footer>
+
+  <!-- Áudio -->
+  <audio id="barkSound" src="latido.mp3" preload="auto"></audio>
+
+  <!-- Scripts -->
+  <script>
+    function playBark() {
+      const barkAudio = document.getElementById('barkSound');
+      if (barkAudio) {
+        barkAudio.currentTime = 0;
+        barkAudio.play();
+      }
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    const storageKey = 'dogReviews-v2';
+    const form = document.getElementById('reviewForm');
+    const listEl = document.getElementById('reviewList');
+
+    function sanitize(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderReview({ text, rating }) {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+      item.innerHTML = `
+        <p class="review-stars">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</p>
+        <p>${sanitize(text)}</p>`;
+      listEl.prepend(item);
+    }
+
+    function loadReviews() {
+      const reviews = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      listEl.innerHTML = '';
+      reviews.forEach(renderReview);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rating = parseInt(form.rating.value, 10);
+      const text = form.querySelector('#comment').value.trim();
+      if (!rating || !text) return;
+
+      const newReview = { rating, text };
+      const reviews = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      reviews.push(newReview);
+      localStorage.setItem(storageKey, JSON.stringify(reviews));
+      renderReview(newReview);
+      playBark(); // 🔊 Latido após envio
+      form.reset();
+    });
+
+    loadReviews();
+  </script>
+</body>
+</html>
